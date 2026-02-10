@@ -1,0 +1,19 @@
+[project]
+name = "grok-import-mcp"
+version = "1.0.0"
+description = "MCP server for batch token management on grok2api"
+requires-python = ">=3.10"
+dependencies = [
+    "fastmcp>=2.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+grok-import-mcp = "grok_mcp.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["grok_mcp"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
