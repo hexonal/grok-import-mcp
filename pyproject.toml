@@ -5,7 +5,7 @@ description = "MCP server for batch token management on grok2api"
 requires-python = ">=3.10"
 dependencies = [
     "fastmcp>=2.0.0",
-    "httpx>=0.27.0",
+    "httpx[socks]>=0.27.0",
 ]
 
 [project.scripts]

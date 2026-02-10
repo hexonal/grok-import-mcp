@@ -12,7 +12,12 @@ class GrokHandler:
     def __init__(self):
         self.base_url = os.environ.get("GROK_API_URL", "").rstrip("/")
         self.api_key = os.environ.get("GROK_API_KEY", "")
-        self._client = httpx.Client(timeout=120)
+        self._client: httpx.Client | None = None
+
+    def _get_client(self) -> httpx.Client:
+        if self._client is None:
+            self._client = httpx.Client(timeout=120)
+        return self._client
 
     def _headers(self) -> dict:
         h = {"Content-Type": "application/json"}
@@ -27,7 +32,7 @@ class GrokHandler:
 
     def get_tokens(self) -> dict:
         """GET /api/v1/admin/tokens → {pool_name: [token_info, ...]}"""
-        resp = self._client.get(
+        resp = self._get_client().get(
             self._url("/api/v1/admin/tokens"),
             headers=self._headers(),
         )
@@ -36,7 +41,7 @@ class GrokHandler:
 
     def save_tokens(self, data: dict) -> dict:
         """POST /api/v1/admin/tokens — full replace of all pools."""
-        resp = self._client.post(
+        resp = self._get_client().post(
             self._url("/api/v1/admin/tokens"),
             headers=self._headers(),
             json=data,
@@ -52,7 +57,7 @@ class GrokHandler:
         body: dict = {}
         if tokens:
             body["tokens"] = tokens
-        resp = self._client.post(
+        resp = self._get_client().post(
             self._url("/api/v1/admin/tokens/nsfw/enable"),
             headers=self._headers(),
             json=body,
